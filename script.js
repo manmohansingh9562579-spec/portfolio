@@ -1,109 +1,171 @@
-// 1. Theme toggle: saves the choice in the browser
+// Theme and motion controls
 const root = document.documentElement;
-document.getElementById("theme").addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("theme", next); } catch (e) {}
+const themeButton = document.getElementById("theme");
+const themeLabel = document.getElementById("theme-label");
+const motionButton = document.getElementById("motion");
+const motionLabel = document.getElementById("motion-label");
+const themeKey = "portfolio-v4-theme";
+const motionKey = "portfolio-v4-motion";
+
+function setTheme(theme, save = false) {
+  root.dataset.theme = theme;
+  const dark = theme === "night";
+  themeLabel.textContent = dark ? "Light" : "Dark";
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " theme");
+  if (save) {
+    try { localStorage.setItem(themeKey, theme); } catch (error) {}
+  }
+}
+let savedTheme = "";
+try { savedTheme = localStorage.getItem(themeKey) || ""; } catch (error) {}
+setTheme(savedTheme === "night" ? "night" : "day");
+themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "night" ? "day" : "night", true));
+
+const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let savedMotion = "";
+try { savedMotion = localStorage.getItem(motionKey) || ""; } catch (error) {}
+let motionPaused = savedMotion ? savedMotion === "off" : prefersReducedMotion;
+function setMotionPaused(paused, save = false) {
+  motionPaused = paused;
+  document.body.classList.toggle("motion-paused", paused);
+  root.classList.toggle("motion-enabled", !paused);
+  motionButton.setAttribute("aria-pressed", String(paused));
+  motionButton.setAttribute("aria-label", paused ? "Turn motion on" : "Pause motion");
+  motionLabel.textContent = paused ? "Motion off" : "Motion on";
+  window.portfolioMotionPaused = paused;
+  if (save) {
+    try { localStorage.setItem(motionKey, paused ? "off" : "on"); } catch (error) {}
+  }
+  window.dispatchEvent(new CustomEvent("portfolio-motion-change", { detail: { paused } }));
+}
+setMotionPaused(motionPaused);
+motionButton.addEventListener("click", () => setMotionPaused(!motionPaused, true));
+
+// Split the hero message so each letter can arrive from a different direction.
+let charIndex = 0;
+document.querySelectorAll("[data-split]").forEach((line) => {
+  const text = line.dataset.split || line.textContent || "";
+  line.textContent = "";
+  [...text].forEach((character, index) => {
+    const letter = document.createElement("span");
+    letter.className = character === " " ? "letter letter-space" : "letter";
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = character === " " ? "\u00a0" : character;
+    const x = ((index * 31) % 90) - 45;
+    const y = ((index * 19) % 68) - 34;
+    const rotate = ((index * 13) % 24) - 12;
+    letter.style.setProperty("--from-x", x + "px");
+    letter.style.setProperty("--from-y", y + "px");
+    letter.style.setProperty("--from-r", rotate + "deg");
+    letter.style.setProperty("--char-delay", (charIndex * 17 + 120) + "ms");
+    charIndex += 1;
+    line.appendChild(letter);
+  });
 });
 
-// 2. Mobile menu
+// Compact mobile navigation
 const menu = document.getElementById("menu");
 const nav = document.getElementById("nav");
+function closeMenu() {
+  nav.classList.remove("open");
+  menu.setAttribute("aria-expanded", "false");
+  menu.setAttribute("aria-label", "Open navigation");
+}
 menu.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 });
-nav.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") { nav.classList.remove("open"); menu.setAttribute("aria-expanded", false); }
+nav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeMenu();
+});
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
 });
 
-// 3. Skill tabs
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function showTab(tab) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+// Scroll progress and section highlighting
+const progress = document.getElementById("progress");
+let scrollQueued = false;
+addEventListener("scroll", () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    scrollQueued = false;
   });
-  tab.focus();
+}, { passive: true });
+const navLinks = [...nav.querySelectorAll("a")];
+const observedSections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+if ("IntersectionObserver" in window) {
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        const active = link.hash === "#" + entry.target.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-27% 0px -64% 0px" });
+  observedSections.forEach((section) => activeObserver.observe(section));
 }
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => showTab(t));
-  t.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") showTab(tabs[(i + 1) % tabs.length]);
-    if (e.key === "ArrowLeft") showTab(tabs[(i - 1 + tabs.length) % tabs.length]);
-  });
-});
 
-// 4. Contact form: sends to Web3Forms, which emails the message to you
+// Scroll reveals stay visible for visitors who prefer reduced motion.
+if (!motionPaused && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+} else {
+  document.querySelectorAll(".reveal").forEach((item) => item.classList.add("in"));
+}
+
+// Gentle mouse tilt on project cards; disabled when motion is paused.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (motionPaused) return;
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      card.style.transform = "perspective(1400px) rotateY(" + (x * 1.6).toFixed(2) + "deg) rotateX(" + (-y * 1.3).toFixed(2) + "deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+// Contact form: Web3Forms with a mailto fallback.
 const form = document.getElementById("form");
 const status = document.getElementById("status");
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
   status.className = "";
   if (!form.checkValidity()) {
-    status.textContent = "Please fill in your name, a valid email and a message.";
+    status.textContent = "Please add your name, a valid email and a message.";
     status.className = "err";
+    form.reportValidity();
     return;
   }
-  status.textContent = "Sending...";
+  status.textContent = "Sending…";
   try {
-    const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.success === true) {
-      form.reset(); status.textContent = "Message sent. I will reply by email."; status.className = "ok";
-    } else { console.warn("Form not accepted:", data); throw new Error("failed"); }
-  } catch (err) {
-    const f = new FormData(form);
-    const body = encodeURIComponent((f.get("message") || "") + "\n\nFrom: " + (f.get("name") || "") + " (" + (f.get("email") || "") + ")");
+    const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success !== true) throw new Error("Message could not be sent");
+    form.reset();
+    status.textContent = "Message sent. I’ll reply by email.";
+    status.className = "ok";
+  } catch (error) {
+    const values = new FormData(form);
+    const body = encodeURIComponent(String(values.get("message") || "") + "\n\nFrom: " + String(values.get("name") || "") + " (" + String(values.get("email") || "") + ")");
+    status.innerHTML = 'Could not send right now. <a href="mailto:manmohansingh9562579@gmail.com?subject=Portfolio%20message&body=' + body + '">Send it with your email app instead</a>';
     status.className = "err";
-    status.innerHTML = 'Could not send right now. <a class="fallback" href="mailto:manmohansingh9562579@gmail.com?subject=Portfolio%20message&body=' + body + '">Send it with your email app instead</a>';
   }
 });
-
-// 5. Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
-
-// 6. Motion (skipped when the visitor prefers reduced motion)
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const bar = document.getElementById("bar");
-addEventListener("scroll", () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
-}, { passive: true });
-
-if (!calm) {
-  // Typing effect for the role line
-  const roles = ["Full Stack Web Developer", "Next.js and TypeScript builder", "CSE student at Medi-Caps", "Future Interns intern"];
-  const out = document.getElementById("typed");
-  let r = 0, c = 0, del = false;
-  (function tick() {
-    const word = roles[r];
-    out.textContent = word.slice(0, c);
-    if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
-    if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
-    c += del ? -1 : 1;
-    setTimeout(tick, del ? 35 : 70);
-  })();
-
-  // Reveal sections and cards when they scroll into view
-  const items = document.querySelectorAll(".sec h2, .two > *, .tabs, .chips:not([hidden]), .card, .timeline li, .stat, .mini");
-  items.forEach((el) => el.classList.add("reveal"));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
-
-  // Soft 3D tilt on project cards (mouse only)
-  if (matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const b = card.getBoundingClientRect();
-        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-        card.style.transform = "perspective(800px) rotateY(" + x * 6 + "deg) rotateX(" + -y * 6 + "deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-    });
-  }
-}

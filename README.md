@@ -1,18 +1,16 @@
-# Man Mohan Singh - Portfolio (Future Interns Task 1)
+# Man Mohan Singh — Portfolio
 
-Personal portfolio website built for the **Future Interns Full Stack Web Development internship (Dec 2026)**.
+Personal portfolio website built with HTML, CSS and JavaScript.
 
-**Live site:** https://manmohansingh9562579-spec.github.io/FUTURE_FS_01/
+## Live site
 
-## Features
-- Responsive layout with dark and light theme (saved in the browser)
-- Interactive skill tabs, project cards and a journey timeline
-- Contact form that sends email notifications through Web3Forms
-- SEO: page title, meta description, Open Graph tags, JSON-LD, sitemap.xml, robots.txt, alt text
-- Accessible: keyboard navigation, focus styles, reduced-motion support
+[manmohansingh9562579-spec.github.io/portfolio](https://manmohansingh9562579-spec.github.io/portfolio/)
 
-## Tech
-HTML, CSS, JavaScript, Web3Forms, GitHub Pages
+## Featured projects
 
-## Notes
-Built with AI assistance (Claude). I reviewed the code and understand how each part works.
+- **TeamForge** — developer team matching with shared project workspaces. [Live demo](https://teamforge-amber.vercel.app) · [Source](https://github.com/manmohansingh9562579-spec/TeamForge)
+- **TrodoMiles** — responsive travel discovery experience. [Live demo](https://trodomiles.vercel.app) · [Source](https://github.com/manmohansingh9562579-spec/Trodomiles)
+
+## Built with
+
+HTML, CSS, JavaScript, Three.js, Google Fonts and Web3Forms. Includes a lavender day theme, an ink night theme, an interactive 3D garden, a motion pause control, keyboard-friendly navigation, reduced-motion support and responsive layouts.

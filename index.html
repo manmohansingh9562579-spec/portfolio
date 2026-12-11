@@ -1,186 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Man Mohan Singh | Full Stack Web Developer Portfolio</title>
-<meta name="description" content="Portfolio of Man Mohan Singh, a Computer Science student at Medi-Caps University, Indore. Full-stack projects built with Next.js, TypeScript and MongoDB.">
-<meta name="author" content="Man Mohan Singh">
-<link rel="canonical" href="https://manmohansingh9562579-spec.github.io/FUTURE_FS_01/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Man Mohan Singh | Full Stack Web Developer">
-<meta property="og:description" content="Full-stack projects built with Next.js, TypeScript and MongoDB.">
-<meta property="og:image" content="https://manmohansingh9562579-spec.github.io/FUTURE_FS_01/profile.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Man Mohan Singh","jobTitle":"Full Stack Web Developer","alumniOf":"Medi-Caps University","address":{"@type":"PostalAddress","addressLocality":"Indore","addressCountry":"IN"},"sameAs":["https://github.com/manmohansingh9562579-spec","https://www.linkedin.com/in/manmohansinghx/"]}
-</script>
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ff">
+  <title>Man Mohan Singh — Full Stack Developer</title>
+  <meta name="description" content="Man Mohan Singh is a Computer Science student and full-stack developer in Indore, India, building thoughtful web products with Next.js, TypeScript and MongoDB.">
+  <meta name="author" content="Man Mohan Singh">
+  <link rel="canonical" href="https://manmohansingh9562579-spec.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Man Mohan Singh — Full Stack Developer">
+  <meta property="og:description" content="Selected projects, engineering skills and notes from Man Mohan Singh.">
+  <meta property="og:image" content="https://manmohansingh9562579-spec.github.io/portfolio/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Man Mohan Singh","jobTitle":"Full Stack Developer","address":{"@type":"PostalAddress","addressLocality":"Indore","addressCountry":"IN"},"sameAs":["https://github.com/manmohansingh9562579-spec","https://www.linkedin.com/in/manmohansinghx/"]}</script>
+  <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-v4-theme")||"day"}catch(e){document.documentElement.dataset.theme="day"}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="bar" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="#home">Man Mohan Singh</a>
-  <nav id="nav" aria-label="Main">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-  </nav>
-  <button id="theme" class="icon" aria-label="Switch between dark and light theme"></button>
-  <button id="menu" class="icon menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">Menu</button>
-</header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
-<main id="main">
-<section id="home" class="hero">
-  <div class="blobs" aria-hidden="true"><span></span><span></span></div>
-  <div class="hero-text">
-    <p class="status">Open to software internships</p>
-    <h1>Man Mohan Singh</h1>
-    <p class="typed" aria-label="Full Stack Web Developer"><span id="typed">Full Stack Web Developer</span></p>
-    <p class="lead">I build full-stack web apps with Next.js, TypeScript and MongoDB. Second-year CSE student at Medi-Caps University, Indore.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="Man_Mohan_Singh_Resume.pdf" download>Download resume</a>
+  <header class="top">
+    <a class="brand" href="#home" aria-label="Man Mohan Singh, home"><span class="brand-icon">m<span>.</span></span><span class="brand-name">MAN MOHAN SINGH</span></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#work">Work <sup>01</sup></a><a href="#world">World <sup>02</sup></a><a href="#about">About <sup>03</sup></a><a href="#stack">Stack <sup>04</sup></a>
+    </nav>
+    <div class="top-actions">
+      <button class="motion-toggle" id="motion" type="button" aria-pressed="false"><span class="motion-pulse"></span><span id="motion-label">Motion on</span></button>
+      <button class="theme-toggle" id="theme" type="button" aria-label="Switch color theme" aria-pressed="false"><span aria-hidden="true">◐</span><span id="theme-label">Dark</span></button>
+      <a class="nav-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
-  </div>
-  <figure class="arch">
-    <img src="profile.jpg" width="640" height="805" alt="Portrait of Man Mohan Singh in a navy blazer">
-  </figure>
-</section>
+  </header>
 
-<section class="stats" aria-label="Highlights">
-  <div class="stat"><strong>2</strong><span>full-stack projects, both live</span></div>
-  <div class="stat"><strong>21</strong><span>unit tests in TeamForge</span></div>
-  <div class="stat"><strong>3</strong><span>hackathons joined in 2026</span></div>
-  <div class="stat"><strong>MERN</strong><span>NASSCOM certified</span></div>
-</section>
-
-<section id="about" class="sec">
-  <h2>About me</h2>
-  <div class="two">
-    <p>I am a Computer Science &amp; Engineering student (2025–2029) who likes turning ideas into working products. I built TeamForge, a platform that helps developers find teammates, and TrodoMiles, a responsive travel-discovery website. I am looking for internships where I can ship practical, user-facing features.</p>
-    <dl class="facts">
-      <div><dt>Studying</dt><dd>B.Tech CSE, Medi-Caps University</dd></div>
-      <div><dt>Based in</dt><dd>Indore, Madhya Pradesh</dd></div>
-      <div><dt>Focus</dt><dd>Full-stack web, DSA in Java</dd></div>
-      <div><dt>Class XII</dt><dd>UP Board, 82.60%</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section id="skills" class="sec">
-  <h2>Skills</h2>
-  <div class="tabs" role="tablist" aria-label="Skill groups">
-    <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Languages</button>
-    <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Frontend</button>
-    <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Backend &amp; data</button>
-    <button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Tools</button>
-    <button role="tab" aria-selected="false" aria-controls="p5" id="t5" tabindex="-1">CS basics</button>
-  </div>
-  <ul class="chips" role="tabpanel" id="p1" aria-labelledby="t1"><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C / C++ basics</li></ul>
-  <ul class="chips" role="tabpanel" id="p2" aria-labelledby="t2" hidden><li>HTML</li><li>CSS</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Framer Motion</li></ul>
-  <ul class="chips" role="tabpanel" id="p3" aria-labelledby="t3" hidden><li>Next.js Route Handlers</li><li>REST APIs</li><li>MongoDB</li><li>Mongoose</li><li>Auth.js / NextAuth</li></ul>
-  <ul class="chips" role="tabpanel" id="p4" aria-labelledby="t4" hidden><li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li><li>Axios</li></ul>
-  <ul class="chips" role="tabpanel" id="p5" aria-labelledby="t5" hidden><li>Data Structures &amp; Algorithms</li><li>OOP</li><li>DBMS</li><li>Computer Networks</li></ul>
-</section>
-
-
-<section id="focus" class="sec">
-  <h2>What I am working on now</h2>
-  <div class="mini-grid">
-    <div class="mini"><h3>DSA in Java</h3><p>Practising data structures and algorithms regularly to get ready for coding interviews and internships.</p></div>
-    <div class="mini"><h3>Backend engineering</h3><p>Going deeper into Node.js, REST APIs, MongoDB and authentication so my apps handle real data safely.</p></div>
-    <div class="mini"><h3>Python and AI/ML</h3><p>Exploring AI-powered applications through Python and the AI/ML domain of Career Catalyst 4.0.</p></div>
-  </div>
-</section>
-
-<section id="projects" class="sec">
-  <h2>Projects</h2>
-  <div class="cards">
-    <article class="card">
-      <img src="teamforge.webp" width="1400" height="672" loading="lazy" alt="TeamForge home page screenshot">
-      <div class="body">
-        <h3>TeamForge</h3>
-        <p class="stack">Next.js 14, TypeScript, MongoDB Atlas, Auth.js, Tailwind CSS, Vitest</p>
-        <ul>
-          <li>Helps developers find teammates by skills, roles and availability, using a transparent compatibility score.</li>
-          <li>Includes join requests, notifications and a shared workspace with a Kanban board.</li>
-          <li>Server-side session and ownership checks, plus 21 unit tests.</li>
-        </ul>
-        <p class="links"><a href="https://teamforge-amber.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/manmohansingh9562579-spec/TeamForge" target="_blank" rel="noopener">Source code</a></p>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-shell">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> FULL STACK DEVELOPER <b>·</b> INDORE, INDIA</p>
+            <h1 class="hero-title" aria-label="I build digital products that feel alive.">
+              <span class="title-line" data-split="I build digital">I build digital</span>
+              <span class="title-line title-accent" data-split="products that">products that</span>
+              <span class="title-line title-accent" data-split="move.">move.</span>
+            </h1>
+            <p class="hero-lead">I’m Man Mohan, a Computer Science student who turns rough ideas into useful web products — from the first interface to the details that make them work.</p>
+            <div class="hero-tags"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>JavaScript</span></div>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+              <a class="button button-quiet" href="Man_Mohan_Singh_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="social-line"><a href="https://github.com/manmohansingh9562579-spec" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/manmohansinghx/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:manmohansingh9562579@gmail.com">Email ↗</a></div>
+          </div>
+          <div class="portrait-column">
+            <img class="portrait-photo" src="profile.jpg" width="640" height="805" fetchpriority="high" alt="Portrait of Man Mohan Singh">
+          </div>
+        </div>
+        <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="hero-scroll-line"></span><span>22°43' N · 75°53' E</span></div>
       </div>
-    </article>
-    <article class="card">
-      <img src="trodomiles.webp" width="1400" height="678" loading="lazy" alt="TrodoMiles home page screenshot">
-      <div class="body">
-        <h3>TrodoMiles</h3>
-        <p class="stack">Next.js, TypeScript, Tailwind CSS, Framer Motion</p>
-        <ul>
-          <li>Travel-discovery site to explore destinations and famous places.</li>
-          <li>Animated transitions, destination pages and layouts that adapt to every screen size.</li>
-        </ul>
-        <p class="links"><a href="https://trodomiles.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/manmohansingh9562579-spec/Trodomiles" target="_blank" rel="noopener">Source code</a></p>
-      </div>
-    </article>
-  </div>
-</section>
+    </section>
 
-<section id="journey" class="sec">
-  <h2>Journey</h2>
-  <ol class="timeline">
-    <li><time>Dec 2026</time><h3>Full Stack Web Development Intern, Future Interns</h3><p>Self-paced program with three tasks: a portfolio website, a mini CRM and a local business website. This site is Task 1.</p></li>
-    <li><time>Aug 2026</time><h3>MERN Stack certificate</h3><p>Certificate program from the Sector Skill Council, NASSCOM.</p></li>
-    <li><time>Mar 2026</time><h3>Indore Level Hackathon 2026</h3><p>Participation certificate from DAVV, Indore.</p></li>
-    <li><time>2025</time><h3>B.Tech CSE begins</h3><p>Medi-Caps University, Indore. Expected graduation 2029.</p></li>
-  </ol>
-</section>
-
-<section id="certificates" class="sec">
-  <h2>Certificates and activities</h2>
-  <div class="mini-grid">
-    <div class="mini"><h3>MERN Stack</h3><p>Certificate program, Sector Skill Council, NASSCOM (Aug 2026).</p></div>
-    <div class="mini"><h3>Indore Level Hackathon 2026</h3><p>Participation certificate, DAVV, Indore (Mar 2026).</p></div>
-    <div class="mini"><h3>Smart India Hackathon 2026</h3><p>Worked on an email phishing detection system problem statement.</p></div>
-    <div class="mini"><h3>Code Canvas 2026</h3><p>University-level coding and hackathon participation.</p></div>
-    <div class="mini"><h3>Career Catalyst 4.0</h3><p>Selected for the AI/ML domain through the AWS Cloud Club at Medi-Caps University.</p></div>
-    <div class="mini"><h3>Education</h3><p>B.Tech CSE, Medi-Caps University, Indore (2025–2029). Class XII, UP Board, 82.60%.</p></div>
-  </div>
-</section>
-
-<section id="tasks" class="sec">
-  <h2>Future Interns tasks</h2>
-  <div class="mini-grid">
-    <div class="mini"><span class="badge live">Live</span><h3>Task 1: Portfolio website</h3><p>This website, with an interactive resume, a contact form and SEO basics.</p></div>
-    <div class="mini"><span class="badge">Next</span><h3>Task 2: Mini CRM</h3><p>Lead management app with Node.js, a database and secure admin access.</p></div>
-    <div class="mini"><span class="badge">Next</span><h3>Task 3: Local business website</h3><p>A real website for a local business, with a short pitch to the owner.</p></div>
-  </div>
-</section>
-
-<section id="contact" class="sec">
-  <h2>Contact</h2>
-  <div class="two">
-    <div>
-      <p>Have an internship or project in mind? Send a message and I will reply by email.</p>
-      <p class="links stack-links"><a href="mailto:manmohansingh9562579@gmail.com">manmohansingh9562579@gmail.com</a><a href="https://www.linkedin.com/in/manmohansinghx/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/manmohansingh9562579-spec" target="_blank" rel="noopener">GitHub</a></p>
+    <div class="marquee" aria-label="Areas of focus">
+      <div class="marquee-track"><span>PRODUCT THINKING</span><i>✳</i><span>INTERACTION</span><i>✳</i><span>FULL STACK</span><i>✳</i><span>DETAIL</span><i>✳</i><span>PRODUCT THINKING</span><i>✳</i><span>INTERACTION</span><i>✳</i><span>FULL STACK</span><i>✳</i><span>DETAIL</span><i>✳</i></div>
     </div>
-    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <input type="hidden" name="access_key" value="4b326738-8cea-41a1-ac0b-a380e7bce741">
-      <input type="hidden" name="subject" value="New message from your portfolio website">
-      <input type="hidden" name="from_name" value="Portfolio Website">
-      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn primary" type="submit">Send message</button>
-      <p id="status" role="status"></p>
-    </form>
-  </div>
-</section>
-</main>
-<footer><p>© <span id="year">2026</span> Man Mohan Singh. Built during the Future Interns Full Stack Web Development internship.</p></footer>
-<script src="script.js"></script>
+
+    <section class="work-section section-wrap" id="work">
+      <div class="section-heading reveal">
+        <div><p class="section-index">01 <span>/ SELECTED WORK</span></p><h2>Small ideas.<br><em>Real products.</em></h2></div>
+        <p class="section-intro">A couple of things I’ve taken from a rough idea to a working experience.</p>
+      </div>
+      <div class="project-list">
+        <article class="project-card project-one reveal">
+          <a class="project-visual" href="https://teamforge-amber.vercel.app/" target="_blank" rel="noopener" aria-label="Open TeamForge live demo"><img src="teamforge.webp" width="1200" height="750" loading="lazy" alt="TeamForge collaboration platform interface"><span class="project-open" aria-hidden="true">↗</span></a>
+          <div class="project-content">
+            <div class="project-meta"><span>01 / COLLABORATION PLATFORM</span><span>2026</span></div>
+            <h3>TeamForge<span>.</span></h3>
+            <p>Helping developers find the right teammates and turn a promising idea into a real project.</p>
+            <ul><li>Skill and role matching with transparent compatibility scoring</li><li>Join requests, notifications and a shared Kanban workspace</li><li>21 unit tests covering core flows</li></ul>
+            <div class="tech-line"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>Auth.js</span><span>Vitest</span></div>
+            <div class="project-links"><a href="https://teamforge-amber.vercel.app/" target="_blank" rel="noopener">Live experience <b>↗</b></a><a href="https://github.com/manmohansingh9562579-spec/TeamForge" target="_blank" rel="noopener">Source code <b>↗</b></a></div>
+          </div>
+        </article>
+        <article class="project-card project-two reveal">
+          <a class="project-visual" href="https://trodomiles.vercel.app/" target="_blank" rel="noopener" aria-label="Open TrodoMiles live demo"><img src="trodomiles.webp" width="1200" height="750" loading="lazy" alt="TrodoMiles destination discovery interface"><span class="project-open" aria-hidden="true">↗</span></a>
+          <div class="project-content">
+            <div class="project-meta"><span>02 / TRAVEL DISCOVERY</span><span>2026</span></div>
+            <h3>TrodoMiles<span>.</span></h3>
+            <p>A visual-first way to find places worth visiting and make the first steps of a trip feel exciting.</p>
+            <ul><li>Destination pages with a clear browsing flow</li><li>Responsive layouts across screen sizes</li><li>Movement that supports exploration</li></ul>
+            <div class="tech-line"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Framer Motion</span></div>
+            <div class="project-links"><a href="https://trodomiles.vercel.app/" target="_blank" rel="noopener">Live experience <b>↗</b></a><a href="https://github.com/manmohansingh9562579-spec/Trodomiles" target="_blank" rel="noopener">Source code <b>↗</b></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="world-section section-wrap" id="world">
+      <div class="world-heading reveal">
+        <p class="section-index">02 <span>/ A LITTLE WORLD</span></p>
+        <h2>Ideas grow<br><em>in motion.</em></h2>
+        <p>A tiny 3D garden built for this portfolio. Move across it and watch the scene respond.</p>
+        <div class="world-tags"><span>WEB</span><span>PRODUCT</span><span>EXPERIMENTS</span></div>
+      </div>
+      <div class="garden-card reveal" id="garden-card">
+        <div class="garden-topline"><span>MAN MOHAN’S DIGITAL GARDEN</span><span><i></i> INTERACTIVE SCENE</span></div>
+        <div class="garden-canvas-wrap" id="garden-wrap">
+          <canvas id="garden-canvas" aria-label="Interactive 3D garden with animated trees and plants"></canvas>
+          <div class="garden-fallback" aria-hidden="true"><span>✳</span><span>❋</span><span>✦</span><span>✳</span><span>❋</span><span>✦</span></div>
+          <div class="garden-hint"><span class="drag-icon">↔</span> DRAG TO EXPLORE</div>
+          <div class="garden-coordinates">SCENE 01 <b>·</b> ALWAYS GROWING</div>
+        </div>
+        <div class="garden-bottom"><span>WEB DEVELOPMENT</span><span>CREATIVITY</span><span>PRODUCT THINKING</span><span>BUILT WITH THREE.JS</span></div>
+      </div>
+      <p class="world-note reveal"><span>01</span> A small world for the curiosity behind the code.</p>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-heading reveal"><p class="section-index">03 <span>/ PROFILE</span></p><h2>Curious by nature.<br><em>Builder by practice.</em></h2></div>
+      <div class="about-content">
+        <div class="about-story reveal">
+          <p class="about-lead">I’m pursuing Computer Science & Engineering at Medi-Caps University (2025–2029), with interests across Python, AI/ML and full-stack web development.</p>
+          <p>I like getting close to a problem, figuring out what matters, and shaping that into a useful experience. In my own work, that means building tools for developer collaboration with TeamForge and exploring AI-powered travel discovery with TrodoMiles. I’m also strengthening my foundations in information security and AI-assisted development.</p>
+          <a class="inline-link" href="Man_Mohan_Singh_Resume.pdf" target="_blank" rel="noopener">A longer version is in my résumé <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="about-facts reveal">
+          <div class="fact-row"><span>01 / STUDY</span><div><strong>B.Tech · Computer Science</strong><small>Medi-Caps University · 2025–2029</small></div></div>
+          <div class="fact-row"><span>02 / BUILD</span><div><strong>TeamForge · since Sep 2025</strong><small>Skill-based teams · coding challenges</small></div></div>
+          <div class="fact-row"><span>03 / BUILD</span><div><strong>TrodoMiles · since May 2026</strong><small>AI-powered travel discovery</small></div></div>
+          <div class="fact-row"><span>04 / LEARNING</span><div><strong>Security · AI-assisted development</strong><small>Infosys Springboard · FutureSkills Prime</small></div></div>
+          <div class="fact-row"><span>05 / CERT</span><div><strong>MERN Stack</strong><small>Sector Skill Council · NASSCOM · Aug 2026</small></div></div>
+          <div class="fact-row"><span>06 / BASE</span><div><strong>Indore, Madhya Pradesh</strong><small>India</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-section section-wrap" id="stack">
+      <div class="section-heading reveal">
+        <div><p class="section-index">04 <span>/ TOOLKIT</span></p><h2>My tools.<br><em>My materials.</em></h2></div>
+        <p class="section-intro">A practical stack for building complete products, grounded in the fundamentals.</p>
+      </div>
+      <div class="stack-board">
+        <article class="stack-card reveal"><span class="stack-no">01</span><h3>Languages</h3><p>JavaScript<br>TypeScript<br>Java<br>Python<br>C / C++ basics</p><b aria-hidden="true">{ }</b></article>
+        <article class="stack-card reveal"><span class="stack-no">02</span><h3>Frontend</h3><p>React<br>Next.js<br>HTML / CSS<br>Tailwind CSS<br>Framer Motion</p><b aria-hidden="true">&lt;/&gt;</b></article>
+        <article class="stack-card reveal"><span class="stack-no">03</span><h3>Backend & data</h3><p>Route Handlers<br>REST APIs<br>MongoDB<br>Mongoose<br>Auth.js</p><b aria-hidden="true">API</b></article>
+        <article class="stack-card reveal"><span class="stack-no">04</span><h3>Tools & CS</h3><p>Git / GitHub<br>VS Code · Vercel<br>Vitest<br>DSA · OOP<br>DBMS</p><b aria-hidden="true">⌘</b></article>
+      </div>
+    </section>
+
+    <section class="journey-section section-wrap" id="journey">
+      <div class="section-heading reveal">
+        <div><p class="section-index">05 <span>/ JOURNEY</span></p><h2>Learning by<br><em>building.</em></h2></div>
+        <p class="section-intro">A few checkpoints from my Computer Science journey so far.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><span class="timeline-date">2025—2029</span><div><h3>B.Tech · Computer Science & Engineering</h3><p>Medi-Caps University, Indore</p></div><span class="timeline-symbol">01</span></article>
+        <article class="timeline-item reveal"><span class="timeline-date">AUG 2026</span><div><h3>MERN Stack certification</h3><p>Sector Skill Council · NASSCOM</p></div><span class="timeline-symbol">02</span></article>
+        <article class="timeline-item reveal"><span class="timeline-date">2026</span><div><h3>Hackathons & builder events</h3><p>Indore Level Hackathon, Smart India Hackathon and Code Canvas</p></div><span class="timeline-symbol">03</span></article>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-copy reveal">
+        <p class="section-index">06 <span>/ CONTACT</span></p>
+        <h2>Have a good idea?<br><em>Let’s make it.</em></h2>
+        <p>Have a project idea or want to talk about building for the web? Send me a note.</p>
+        <a class="contact-email" href="mailto:manmohansingh9562579@gmail.com">manmohansingh9562579@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="contact-socials"><a href="https://github.com/manmohansingh9562579-spec" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/manmohansinghx/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+      <form class="contact-form reveal" id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="4b326738-8cea-41a1-ac0b-a380e7bce741">
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Message<textarea name="message" rows="4" required placeholder="What would you like to build?"></textarea></label>
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
+        <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="footer-mark" href="#home">m<span>.</span></a><p>Designed & built by Man Mohan Singh <span>·</span> <span id="year">2026</span></p><a href="#home">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+  <script type="module" src="garden.js"></script>
 </body>
 </html>
